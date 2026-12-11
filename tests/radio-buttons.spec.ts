@@ -1,9 +1,13 @@
 import { test, expect } from '@playwright/test';
+import { RadioButtonsPage } from '../pages/RadioButtonsPage';
 
 test('selecting color and sport radio buttons', async ({ page }) => {
-  await page.goto('https://practice.expandtesting.com/radio-buttons');
-  await page.getByRole('radio', { name: 'Black' }).check();
-  await page.getByRole('radio', { name: 'Basketball' }).check();
-  await expect(page.getByRole('radio', { name: 'Black' })).toBeChecked();
-  await expect(page.getByRole('radio', { name: 'Basketball' })).toBeChecked();
+  const radioPage = new RadioButtonsPage(page);
+
+  await radioPage.goto();
+  await radioPage.selectColor('Black');
+  await radioPage.selectSport('Basketball');
+
+  await expect(radioPage.radio('Black')).toBeChecked();
+  await expect(radioPage.radio('Basketball')).toBeChecked();
 });
